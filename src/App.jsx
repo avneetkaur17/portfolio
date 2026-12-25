@@ -151,9 +151,9 @@ function App() {
   const showRepos = repos !== null && repos.length > 0
   useRevealOnScroll(showRepos)
 
-  // Section numbers after the two projects: 03, 04, ... (skips GitHub when it's hidden)
+  // Section numbers carry on after the projects: 04, 05, ... (skips GitHub when it's hidden)
   const sectionOrder = ['hackathons', showRepos && 'github', 'experience', 'about', 'contact'].filter(Boolean)
-  const number = (name) => String(sectionOrder.indexOf(name) + 3).padStart(2, '0')
+  const number = (name) => String(sectionOrder.indexOf(name) + projects.length + 1).padStart(2, '0')
   const [theme, toggleTheme] = useTheme()
 
   return (

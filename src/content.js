@@ -2,6 +2,7 @@
 // To change something on the page, edit it here. App.jsx only decides how it looks.
 
 import forkyeah from './assets/forkyeah.webp'
+import nailsbyavni from './assets/nailsbyavni.webp'
 
 export const nav = [
   { label: 'projects', href: '#work' },
@@ -21,7 +22,7 @@ export const hero = {
 
 export const projects = [
   {
-    label: '01 / 02 · mobile app · hackai',
+    label: '01 / 03 · mobile app · hackai',
     title: 'ForkYeah',
     lede: 'Making cooking a little more rewarding. A gamified app that teaches global recipes through quests, xp, and a cultural passport.',
     facts: [
@@ -36,7 +37,7 @@ export const projects = [
     imageAlt: 'ForkYeah home screen with today\'s dish and XP level, next to the passport screen with cuisine stamps',
   },
   {
-    label: '02 / 02 · full-stack · ai',
+    label: '02 / 03 · full-stack · ai',
     title: 'Study Notes',
     lede: 'Making it easier to learn from what you already have. Drop in a lecture, get study material back.',
     facts: [
@@ -50,10 +51,24 @@ export const projects = [
     image: null, // PLACEHOLDER: import study-notes.webp at the top and put it here
     imageAlt: 'Study Notes screenshot',
   },
+  {
+    label: '03 / 03 · website · nail art',
+    title: 'Nails by Avni',
+    lede: 'Tiny canvases, big personality. A portfolio site for my own nail art, designed to feel like an app on your phone.',
+    facts: [
+      { term: 'gallery', detail: '13 nail sets in a full-screen photo viewer with swipe and arrow-key browsing' },
+      { term: 'how', detail: 'plain html, css and javascript, no frameworks' },
+      { term: 'status', detail: 'live on vercel' },
+    ],
+    tags: ['html', 'css', 'javascript'],
+    link: 'https://nailsbyavni.vercel.app',
+    image: nailsbyavni, // real screenshots of the home and gallery pages
+    imageAlt: 'Nails by Avni home page with a collage of nail photos, next to the gallery page',
+  },
 ]
 
 export const hackathons = {
-  label: 'hackathons', // the number (03, 04...) is added automatically
+  label: 'hackathons', // the number (04, 05...) is added automatically
   heading: 'more from hackathons.',
   devpost: { label: 'see all on devpost ↗', href: 'https://devpost.com/kauravneet2082' },
   items: [
