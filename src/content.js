@@ -76,7 +76,7 @@ export const hackathons = {
       name: 'TankFul',
       description:
         "A console for salt-water disposal sites that spots pump failures and leaks in sensor data, counts down to tank shutdown, finds the cheapest fix and sends it to the operator's phone to approve in time. Caught 23 of 23 events with zero false positives.",
-      event: 'hackutd 2026 · eog challenge',
+      event: 'hackutd 2026',
     },
     {
       name: 'EchoVault',
@@ -87,8 +87,8 @@ export const hackathons = {
     {
       name: 'CBRExNAAN',
       description:
-        "A Figma prototype of a reward system that turns coffee chats and lunch talks into points employees can redeem, designed around CBRE's values. My first hackathon.",
-      event: 'uxperience 2025',
+        "A Figma prototype of a reward system that turns coffee chats and lunch talks into points employees can redeem, designed around CBRE's values. My first designathon.",
+      event: 'uxperience 2025 · designathon',
     },
   ],
 }
