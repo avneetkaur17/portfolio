@@ -8,7 +8,6 @@ export const nav = [
   { label: 'experience', href: '#experience' },
   { label: 'about', href: '#about' },
   { label: 'contact', href: '#contact' },
-  // PLACEHOLDER: put your resume at public/resume.pdf
   { label: 'resume', href: '/resume.pdf', external: true },
 ]
 
@@ -26,15 +25,15 @@ export const projects = [
     title: 'ForkYeah',
     lede: 'Making cooking a little more rewarding. A gamified app that teaches global recipes through quests, xp, and a cultural passport.',
     facts: [
-      { term: 'placement', detail: '3rd place at hackai utd, mar 2026' }, // CHECK: add the NRVE track back if it's right
+      { term: 'placement', detail: '3rd place, NRVE track at hackai utd, mar 2026' },
       { term: 'team', detail: 'four people' },
       { term: 'my part', detail: 'home, quest and profile screens, all the custom animations (xp bars, quest progress, flame pulses) and the gemini chatbot' },
       { term: 'status', detail: 'live on ios and android via expo' },
     ],
     tags: ['react native', 'expo', 'typescript', 'supabase', 'gemini api'],
     link: 'https://forkyeah-app.vercel.app/',
-    image: forkyeah, // PLACEHOLDER: stand-in mockup, swap for a real screenshot
-    imageAlt: 'ForkYeah app on a phone',
+    image: forkyeah, // real screenshots of the home and passport screens
+    imageAlt: 'ForkYeah home screen with today\'s dish and XP level, next to the passport screen with cuisine stamps',
   },
   {
     label: '02 / 02 · full-stack · ai',
@@ -47,7 +46,7 @@ export const projects = [
       { term: 'status', detail: 'in progress since may 2026' },
     ],
     tags: ['react', 'python', 'fastapi', 'postgresql', 'celery', 'redis', 'claude api'],
-    link: '', // PLACEHOLDER: resume says it's deployed on Vercel. Paste the live link here
+    link: '', // Not live yet. Paste the link here when it is, and the link and clickable picture turn on
     image: null, // PLACEHOLDER: import study-notes.webp at the top and put it here
     imageAlt: 'Study Notes screenshot',
   },
