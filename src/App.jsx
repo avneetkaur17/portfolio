@@ -1,4 +1,68 @@
-import forkyeah from './assets/forkyeah.webp'
+import { nav, hero, projects, hackathons, experience, about, contact, footer } from './content'
+
+// Links that leave the site open in a new tab
+const newTab = { target: '_blank', rel: 'noreferrer' }
+
+function Project({ project, index }) {
+  const flipped = index % 2 === 1 // every second panel puts the picture on the left
+
+  const picture = project.image ? (
+    <img src={project.image} alt={project.imageAlt} />
+  ) : (
+    <span>screenshot coming soon</span>
+  )
+
+  return (
+    <section
+      className={`project wrap${flipped ? ' project-flip' : ''}`}
+      id={index === 0 ? 'work' : undefined}
+    >
+      <div className="project-grid">
+        <div className="project-text">
+          <span className="label">{project.label}</span>
+          <h2>{project.title}</h2>
+          <p className="lede">{project.lede}</p>
+
+          <dl className="facts">
+            {project.facts.map((fact) => (
+              <div key={fact.term}>
+                <dt>{fact.term}</dt>
+                <dd>{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <ul className="tags">
+            {project.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+
+          {project.link && (
+            <a className="visit" href={project.link} {...newTab}>
+              visit website ↗
+            </a>
+          )}
+        </div>
+
+        {/* The picture is only clickable when the project has a live link */}
+        {project.link ? (
+          <a className="shot" href={project.link} {...newTab}>
+            {picture}
+          </a>
+        ) : (
+          <div
+            className={`shot${project.image ? '' : ' shot-placeholder'}`}
+            role={project.image ? undefined : 'img'}
+            aria-label={project.image ? undefined : `${project.imageAlt} coming soon`}
+          >
+            {picture}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
 
 function App() {
   return (
@@ -6,12 +70,11 @@ function App() {
       <header className="header wrap">
         <a className="mark" href="#home">AK</a>
         <nav>
-          <a href="#work">projects</a>
-          <a href="#experience">experience</a>
-          <a href="#about">about</a>
-          <a href="#contact">contact</a>
-          {/* PLACEHOLDER: put your resume at public/resume.pdf */}
-          <a href="/resume.pdf" target="_blank" rel="noreferrer">resume</a>
+          {nav.map((item) => (
+            <a key={item.label} href={item.href} {...(item.external ? newTab : {})}>
+              {item.label}
+            </a>
+          ))}
         </nav>
       </header>
 
@@ -19,207 +82,104 @@ function App() {
         <section className="hero">
           <div className="intro">
             <h1>
-              Avneet
+              {hero.firstName}
               <br />
-              Kaur
+              {hero.lastName}
             </h1>
-            <p className="intro-copy">Computer science at UT Dallas</p>
-            <p className="status">Software Engineer Intern at Fidelity, summer 2027</p>
-            <a className="primary" href="#work">View projects</a>
+            <p className="intro-copy">{hero.line1}</p>
+            <p className="status">{hero.line2}</p>
+            <a className="primary" href={hero.button.href}>{hero.button.label}</a>
           </div>
         </section>
 
-        <section className="project wrap" id="work">
-          <div className="project-grid">
-            <div className="project-text">
-              <span className="label">01 / 02 · mobile app · hackai</span>
-              <h2>ForkYeah</h2>
-              <p className="lede">
-                Making cooking a little more rewarding. A gamified app that teaches global recipes through quests, xp, and a cultural passport.
-              </p>
-
-              <dl className="facts">
-                <div><dt>placement</dt><dd>3rd place, NRVE track</dd></div>
-                <div><dt>team</dt><dd>four people</dd></div>
-                <div><dt>my part</dt><dd>home screen, front end and backend</dd></div>
-              </dl>
-              
-              <ul className="tags">
-                <li>react native</li>
-                <li>expo</li>
-                <li>typescript</li>
-                <li>firebase</li>
-                <li>gemini api</li>
-              </ul>
-
-              <a className="visit" href="https://forkyeah-app.vercel.app/" target="_blank" rel="noreferrer">
-                visit website ↗
-              </a>
-            </div>
-
-            <a className="shot" href="https://forkyeah-app.vercel.app/" target="_blank" rel="noreferrer">
-              <img src={forkyeah} alt="ForkYeah app on a phone" />
-            </a>
-          </div>
-        </section>
-
-        <section className="project project-flip wrap">
-          <div className="project-grid">
-            <div className="project-text">
-              <span className="label">02 / 02 · full-stack · ai</span>
-              <h2>AI Study Notes</h2>
-              <p className="lede">
-                Making it easier to learn from what you already have. Drop in a lecture, get study material back.
-              </p>
-
-              <dl className="facts">
-                <div><dt>input</dt><dd>youtube lectures and audio files</dd></div>
-                <div><dt>output</dt><dd>summaries, flashcards and quizzes</dd></div>
-                <div><dt>how</dt><dd>async background jobs, REST api, JWT auth</dd></div>
-              </dl>
-
-              <ul className="tags">
-                <li>react</li>
-                <li>python</li>
-                <li>fastapi</li>
-                <li>postgresql</li>
-                <li>celery</li>
-                <li>redis</li>
-                <li>claude api</li>
-              </ul>
-              {/* No live link yet: add a "visit website ↗" link here once there is one */}
-            </div>
-
-            {/* Not clickable until the project has a live link */}
-            {/* PLACEHOLDER: replace with src/assets/study-notes.webp */}
-            <div className="shot shot-placeholder" role="img" aria-label="AI Study Notes screenshot coming soon">
-              <span>screenshot coming soon</span>
-            </div>
-          </div>
-        </section>
+        {projects.map((project, index) => (
+          <Project key={project.title} project={project} index={index} />
+        ))}
 
         <section className="hackathons" id="hackathons">
-          <span className="label">03 / hackathons</span>
-          <h2 className="section-title">more from hackathons.</h2>
-          <a className="visit" href="https://devpost.com/kauravneet2082" target="_blank" rel="noreferrer">
-            see all on devpost ↗
+          <span className="label">{hackathons.label}</span>
+          <h2 className="section-title">{hackathons.heading}</h2>
+          <a className="visit" href={hackathons.devpost.href} {...newTab}>
+            {hackathons.devpost.label}
           </a>
 
           {/* Rows are not clickable on purpose: no links, no hover effects */}
           <ol className="hack-list">
-            <li className="hack-row">
-              <span className="hack-index">01</span>
-              <h3 className="hack-name">Tankful</h3>
-              {/* PLACEHOLDER: real description to come */}
-              <p className="hack-desc">Built for EOG's "Beat the Shutdown" challenge at HackUTD 2026. Real description to come.</p>
-              <span className="hack-event">hackutd 2026 · eog challenge</span>
-            </li>
-            <li className="hack-row">
-              <span className="hack-index">02</span>
-              <h3 className="hack-name">EchoVault</h3>
-              {/* PLACEHOLDER: real description to come */}
-              <p className="hack-desc">Short description of what I built goes here.</p>
-              <span className="hack-event">wehack 2026</span>
-            </li>
-            <li className="hack-row">
-              <span className="hack-index">03</span>
-              <h3 className="hack-name">CBRExNAAN</h3>
-              {/* PLACEHOLDER: real description to come */}
-              <p className="hack-desc">Description to come.</p>
-              <span className="hack-event">uxperience 2025</span>
-            </li>
+            {hackathons.items.map((hack, index) => (
+              <li className="hack-row" key={hack.name}>
+                <span className="hack-index">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="hack-name">{hack.name}</h3>
+                <p className="hack-desc">{hack.description}</p>
+                <span className="hack-event">{hack.event}</span>
+              </li>
+            ))}
           </ol>
         </section>
 
         <section className="experience" id="experience">
-          <span className="label">04 / experience</span>
-          <h2 className="section-title">where i've worked.</h2>
+          <span className="label">{experience.label}</span>
+          <h2 className="section-title">{experience.heading}</h2>
 
           <ol className="exp-list">
-            <li className="exp-row">
-              <span className="exp-date">summer 2027</span>
-              <div>
-                <h3 className="exp-org">Fidelity Investments</h3>
-                <p className="exp-role">Software Engineer Intern · Leap program</p>
-              </div>
-              <p className="exp-desc">
-                Westlake, Texas campus, ten weeks on site, June 7 to August 13, 2027.
-              </p>
-            </li>
-            <li className="exp-row">
-              <span className="exp-date">jul – oct 2026</span>
-              <div>
-                <h3 className="exp-org">Axentra OS</h3>
-                <p className="exp-role">AI Engineer Intern · Backend</p>
-              </div>
-              <div className="exp-desc">
-                <p>Worked on the AI assistant for Axentra's Shopify referral program, backend focus.</p>
-                <ul className="exp-bullets">
-                  <li>Built a Gemini API chatbot using function calling, grounded in live referral data</li>
-                  <li>Wrote the FastAPI lookups it calls, with async SQLAlchemy on PostgreSQL</li>
-                  <li>Built the React 19 and TypeScript chat widget</li>
-                  <li>Tested 50+ query types</li>
-                </ul>
-              </div>
-            </li>
-            <li className="exp-row">
-              <span className="exp-date">dec 2027 (expected)</span>
-              <div>
-                <h3 className="exp-org">UT Dallas</h3>
-                <p className="exp-role">B.S. Computer Science</p>
-              </div>
-              <p className="exp-desc"></p>
-            </li>
+            {experience.items.map((job) => (
+              <li className="exp-row" key={job.org}>
+                <span className="exp-date">{job.date}</span>
+                <div>
+                  <h3 className="exp-org">{job.org}</h3>
+                  <p className="exp-role">{job.role}</p>
+                </div>
+                <div className="exp-desc">
+                  {job.description && <p>{job.description}</p>}
+                  {job.bullets.length > 0 && (
+                    <ul className="exp-bullets">
+                      {job.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))}
           </ol>
         </section>
 
         <section className="about" id="about">
-          <span className="label">05 / about</span>
-          <p className="about-text">
-            I enjoy turning ideas into useful, thoughtful software. I'm curious about how technology can make everyday experiences better, and I love learning by building.
-          </p>
+          <span className="label">{about.label}</span>
+          <p className="about-text">{about.text}</p>
 
-          {/* PLACEHOLDER: skills list not confirmed yet, review together at the end */}
           <dl className="skills">
-            <div>
-              <dt>languages</dt>
-              <dd>Python, TypeScript, JavaScript, Java, C++, SQL</dd>
-            </div>
-            <div>
-              <dt>frameworks</dt>
-              <dd>React, React Native, FastAPI, Node.js, Expo</dd>
-            </div>
-            <div>
-              <dt>data and ai</dt>
-              <dd>PostgreSQL, Firebase, Redis, Celery, Gemini, Claude API</dd>
-            </div>
-            <div>
-              <dt>tools</dt>
-              <dd>Git, GitHub, Figma, Vite, Vercel</dd>
-            </div>
+            {about.skills.map((skill) => (
+              <div key={skill.group}>
+                <dt>{skill.group}</dt>
+                <dd>{skill.items}</dd>
+              </div>
+            ))}
           </dl>
         </section>
 
         <section className="contact" id="contact">
-          <span className="label">06 / contact</span>
-          <h2 className="section-title">let's connect.</h2>
-          <a className="contact-email" href="mailto:Kauravneet2082@gmail.com">
-            Kauravneet2082@gmail.com
+          <span className="label">{contact.label}</span>
+          <h2 className="section-title">{contact.heading}</h2>
+          <a className="contact-email" href={`mailto:${contact.email}`}>
+            {contact.email}
           </a>
           <ul className="contact-links">
-            <li><a href="mailto:Kauravneet2082@gmail.com">email ↗</a></li>
-            <li><a href="https://www.linkedin.com/in/avneet-kaur-434291241" target="_blank" rel="noreferrer">linkedin ↗</a></li>
-            <li><a href="https://github.com/avneetkaur17" target="_blank" rel="noreferrer">github ↗</a></li>
-            <li><a href="https://devpost.com/kauravneet2082" target="_blank" rel="noreferrer">devpost ↗</a></li>
+            {contact.links.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} {...(link.href.startsWith('http') ? newTab : {})}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
       </main>
 
       <footer className="footer wrap">
-        <p>© 2026 avneet kaur</p>
+        <p>{footer}</p>
       </footer>
     </>
   )
 }
 
-export default App 
+export default App
