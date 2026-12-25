@@ -373,7 +373,7 @@ a {
 
 .skills {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: 2rem;
   margin: 4rem 0 0;
 }

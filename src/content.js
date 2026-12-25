@@ -26,28 +26,30 @@ export const projects = [
     title: 'ForkYeah',
     lede: 'Making cooking a little more rewarding. A gamified app that teaches global recipes through quests, xp, and a cultural passport.',
     facts: [
-      { term: 'placement', detail: '3rd place, NRVE track' },
+      { term: 'placement', detail: '3rd place at hackai utd, mar 2026' }, // CHECK: add the NRVE track back if it's right
       { term: 'team', detail: 'four people' },
-      { term: 'my part', detail: 'home screen, front end and back end' },
+      { term: 'my part', detail: 'home, quest and profile screens, all the custom animations (xp bars, quest progress, flame pulses) and the gemini chatbot' },
+      { term: 'status', detail: 'live on ios and android via expo' },
     ],
-    tags: ['react native', 'expo', 'typescript', 'firebase', 'gemini api'],
+    tags: ['react native', 'expo', 'typescript', 'supabase', 'gemini api'],
     link: 'https://forkyeah-app.vercel.app/',
     image: forkyeah, // PLACEHOLDER: stand-in mockup, swap for a real screenshot
     imageAlt: 'ForkYeah app on a phone',
   },
   {
     label: '02 / 02 · full-stack · ai',
-    title: 'AI Study Notes',
+    title: 'Study Notes',
     lede: 'Making it easier to learn from what you already have. Drop in a lecture, get study material back.',
     facts: [
-      { term: 'input', detail: 'youtube lectures and audio files' },
-      { term: 'output', detail: 'summaries, flashcards and quizzes' },
-      { term: 'how', detail: 'async background jobs, REST api, JWT auth' },
+      { term: 'input', detail: 'youtube lecture links and audio files' },
+      { term: 'output', detail: 'study guides with summaries, flashcards and quizzes' },
+      { term: 'how', detail: 'fastapi REST api with JWT auth, celery + redis background jobs, 5-table postgresql schema' },
+      { term: 'status', detail: 'in progress since may 2026' },
     ],
     tags: ['react', 'python', 'fastapi', 'postgresql', 'celery', 'redis', 'claude api'],
-    link: '', // PLACEHOLDER: no live link yet. Leave empty and the link and click are hidden
+    link: '', // PLACEHOLDER: resume says it's deployed on Vercel. Paste the live link here
     image: null, // PLACEHOLDER: import study-notes.webp at the top and put it here
-    imageAlt: 'AI Study Notes screenshot',
+    imageAlt: 'Study Notes screenshot',
   },
 ]
 
@@ -106,17 +108,17 @@ export const experience = {
       role: 'AI Engineer Intern · Backend',
       description: "Worked on the AI assistant for Axentra's Shopify referral program, backend focus.",
       bullets: [
-        'Built a Gemini API chatbot using function calling, grounded in live referral data',
-        'Wrote the FastAPI lookups it calls, with async SQLAlchemy on PostgreSQL',
-        'Built the React 19 and TypeScript chat widget',
-        'Tested 50+ query types',
+        'Built an AI chatbot for a Shopify referral program using Gemini API function calling, so customers can ask about their live referral codes, stats and rewards in plain language',
+        'Developed FastAPI backend lookups with async SQLAlchemy over existing PostgreSQL referral data, so answers come from real account data',
+        'Used function calling so the model picks the right backend query and answers only from the returned data, with system prompt rules to decline off-topic questions',
+        'Built and integrated a React 19 + TypeScript chat widget into the existing frontend, tested against the live backend across 50+ query types, including edge cases and adversarial inputs',
       ],
     },
     {
       date: 'dec 2027 (expected)',
       org: 'UT Dallas',
       role: 'B.S. Computer Science',
-      description: '',
+      description: 'Relevant coursework: Data Structures & Algorithms, Database Systems, Computer Vision, Artificial Intelligence.',
       bullets: [],
     },
   ],
@@ -125,12 +127,13 @@ export const experience = {
 export const about = {
   label: 'about',
   text: "I enjoy turning ideas into useful, thoughtful software. I'm curious about how technology can make everyday experiences better, and I love learning by building.",
-  // PLACEHOLDER: skills list not confirmed yet, review together at the end
+  // Matches the skills section of the resume (Dec 2026)
   skills: [
-    { group: 'languages', items: 'Python, TypeScript, JavaScript, Java, C++, SQL' },
-    { group: 'frameworks', items: 'React, React Native, FastAPI, Node.js, Expo' },
-    { group: 'data and ai', items: 'PostgreSQL, Firebase, Redis, Celery, Gemini, Claude API' },
-    { group: 'tools', items: 'Git, GitHub, Figma, Vite, Vercel' },
+    { group: 'languages', items: 'Python, TypeScript, JavaScript, Java, C++, SQL, HTML, CSS' },
+    { group: 'frameworks & libraries', items: 'React, React Native, FastAPI, Node.js, Expo, Tailwind CSS, SQLAlchemy, Axios' },
+    { group: 'databases & infrastructure', items: 'PostgreSQL, Supabase, Redis, Celery, REST APIs, JWT' },
+    { group: 'ai & apis', items: 'Anthropic Claude API, Google Gemini API, YouTube Transcript API, Whisper, NLP' },
+    { group: 'tools & platforms', items: 'Git, GitHub, Figma, VS Code, Vercel, Render, Vite, Alembic' },
   ],
 }
 
