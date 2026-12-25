@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { nav, hero, projects, hackathons, experience, about, contact, footer } from './content'
 
 // Links that leave the site open in a new tab
@@ -14,7 +15,7 @@ function Project({ project, index }) {
 
   return (
     <section
-      className={`project wrap${flipped ? ' project-flip' : ''}`}
+      className={`project wrap reveal${flipped ? ' project-flip' : ''}`}
       id={index === 0 ? 'work' : undefined}
     >
       <div className="project-grid">
@@ -64,12 +65,38 @@ function Project({ project, index }) {
   )
 }
 
+// Fades each section in once, the first time it scrolls into view
+function useRevealOnScroll() {
+  useEffect(() => {
+    const sections = document.querySelectorAll('.reveal')
+    if (!('IntersectionObserver' in window)) {
+      sections.forEach((el) => el.classList.add('is-visible'))
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12 },
+    )
+    sections.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+}
+
 function App() {
+  useRevealOnScroll()
+
   return (
     <>
       <header className="header wrap">
-        <a className="mark" href="#home">AK</a>
-        <nav>
+        <a className="mark" href="#home" aria-label="Avneet Kaur, back to top">AK</a>
+        <nav aria-label="Main">
           {nav.map((item) => (
             <a key={item.label} href={item.href} {...(item.external ? newTab : {})}>
               {item.label}
@@ -96,7 +123,7 @@ function App() {
           <Project key={project.title} project={project} index={index} />
         ))}
 
-        <section className="hackathons" id="hackathons">
+        <section className="hackathons reveal" id="hackathons">
           <span className="label">{hackathons.label}</span>
           <h2 className="section-title">{hackathons.heading}</h2>
           <a className="visit" href={hackathons.devpost.href} {...newTab}>
@@ -116,7 +143,7 @@ function App() {
           </ol>
         </section>
 
-        <section className="experience" id="experience">
+        <section className="experience reveal" id="experience">
           <span className="label">{experience.label}</span>
           <h2 className="section-title">{experience.heading}</h2>
 
@@ -143,7 +170,7 @@ function App() {
           </ol>
         </section>
 
-        <section className="about" id="about">
+        <section className="about reveal" id="about">
           <span className="label">{about.label}</span>
           <p className="about-text">{about.text}</p>
 
@@ -157,7 +184,7 @@ function App() {
           </dl>
         </section>
 
-        <section className="contact" id="contact">
+        <section className="contact reveal" id="contact">
           <span className="label">{contact.label}</span>
           <h2 className="section-title">{contact.heading}</h2>
           <a className="contact-email" href={`mailto:${contact.email}`}>
