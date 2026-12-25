@@ -428,3 +428,96 @@ html {
 .footer p {
   margin: 0;
 }
+
+/* ---------- Mobile and tablet (under ~860px) ---------- */
+@media (max-width: 860px) {
+  /* Nav wraps onto a second line instead of running off the screen */
+  .header {
+    flex-wrap: wrap;
+    gap: 0.8rem 1rem;
+  }
+
+  .header nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 3.5rem 0 3rem;
+  }
+
+  .intro-copy {
+    font-size: 1.25rem;
+  }
+
+  /* Project panels: one column, text first, then the picture */
+  .project {
+    padding: 4rem 0;
+  }
+
+  .project-grid,
+  .project-flip .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-flip .shot {
+    order: 0;
+  }
+
+  .hackathons,
+  .experience,
+  .about,
+  .contact {
+    padding: 4rem 0;
+  }
+
+  /* Hackathon rows: number + name on top, description and event below */
+  .hack-row {
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.4rem 1rem;
+  }
+
+  .hack-desc,
+  .hack-event {
+    grid-column: 2;
+  }
+
+  .hack-name {
+    font-size: 1.7rem;
+  }
+
+  /* Experience rows: everything stacked */
+  .exp-row {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .exp-org {
+    font-size: 1.7rem;
+  }
+
+  .skills {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 3rem;
+  }
+}
+
+/* ---------- Small phones (under ~520px) ---------- */
+@media (max-width: 520px) {
+  .header nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .facts div {
+    grid-template-columns: 6.5rem 1fr;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
