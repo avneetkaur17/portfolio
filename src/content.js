@@ -58,21 +58,21 @@ export const hackathons = {
   devpost: { label: 'see all on devpost ↗', href: 'https://devpost.com/kauravneet2082' },
   items: [
     {
-      name: 'Tankful',
-      // PLACEHOLDER: real description to come
-      description: 'Built for EOG\'s "Beat the Shutdown" challenge at HackUTD 2026. Real description to come.',
+      name: 'TankFul',
+      description:
+        "A console for salt-water disposal sites that spots pump failures and leaks in sensor data, counts down to tank shutdown, finds the cheapest fix and sends it to the operator's phone to approve in time. Caught 23 of 23 events with zero false positives.",
       event: 'hackutd 2026 · eog challenge',
     },
     {
       name: 'EchoVault',
-      // PLACEHOLDER: real description to come
-      description: 'Short description of what I built goes here.',
+      description:
+        'An AI personal finance app that matches you with a Historical Twin and warns you when your spending mirrors past financial crises. Built with React Native, Expo, the Claude API and Supabase on a team of four in under 24 hours.',
       event: 'wehack 2026',
     },
     {
       name: 'CBRExNAAN',
-      // PLACEHOLDER: real description to come
-      description: 'Description to come.',
+      description:
+        "A Figma prototype of a reward system that turns coffee chats and lunch talks into points employees can redeem, designed around CBRE's values. My first hackathon.",
       event: 'uxperience 2025',
     },
   ],
