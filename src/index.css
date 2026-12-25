@@ -6,8 +6,23 @@
   --sage: #647753;
   --muted: #5d5a52;
   --line: #cfc9bc;
+  --panel: #ebe5d9;
+  --shadow: rgba(40, 35, 20, 0.35);
+  color-scheme: light;
   --serif: 'Instrument Serif', Georgia, serif;
   --mono: 'DM Mono', ui-monospace, monospace;
+}
+
+/* Dark mode: same layout, darker paper. Sage is a lighter tint so small text stays readable */
+:root[data-theme='dark'] {
+  --paper: #1b1a17;
+  --ink: #ece6da;
+  --sage: #93a77f;
+  --muted: #aaa497;
+  --line: #3a3731;
+  --panel: #26241f;
+  --shadow: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
 }
 
 * {
@@ -62,6 +77,7 @@ a {
 
 .header nav {
   display: flex;
+  align-items: center;
   gap: 2rem;
   font-family: var(--mono);
   font-size: 0.85rem;
@@ -189,7 +205,7 @@ a {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--line);
-  box-shadow: 0 30px 60px -30px rgba(40, 35, 20, 0.35);
+  box-shadow: 0 30px 60px -30px var(--shadow);
 }
 
 .shot img {
@@ -213,7 +229,7 @@ a {
   aspect-ratio: 4 / 3;
   display: grid;
   place-items: center;
-  background: #ebe5d9;
+  background: var(--panel);
   font-family: var(--mono);
   font-size: 0.85rem;
   color: var(--muted);
@@ -561,4 +577,20 @@ html {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Light / dark toggle in the header */
+.theme-toggle {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 0.1rem 0.7rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--sage);
+  color: var(--sage);
 }

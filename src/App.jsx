@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { nav, hero, projects, hackathons, experience, about, contact, footer } from './content'
 
 // Links that leave the site open in a new tab
@@ -89,8 +89,36 @@ function useRevealOnScroll() {
   }, [])
 }
 
+// Light/dark theme. index.html already picked the starting theme (saved choice or system setting)
+function useTheme() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light')
+
+  // Until the visitor picks one, follow the system setting if it changes
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = (e) => {
+      if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light')
+    }
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+
+  const toggle = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    localStorage.setItem('theme', next)
+    setTheme(next)
+  }
+
+  return [theme, toggle]
+}
+
 function App() {
   useRevealOnScroll()
+  const [theme, toggleTheme] = useTheme()
 
   return (
     <>
@@ -102,6 +130,14 @@ function App() {
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            {theme === 'dark' ? 'light' : 'dark'}
+          </button>
         </nav>
       </header>
 
