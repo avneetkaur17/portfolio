@@ -169,6 +169,33 @@ function App() {
             </li>
           </ol>
         </section>
+
+        <section className="about" id="about">
+          <span className="label">05 / about</span>
+          <p className="about-text">
+            I enjoy turning ideas into useful, thoughtful software. I'm curious about how technology can make everyday experiences better, and I love learning by building.
+          </p>
+
+          {/* PLACEHOLDER: skills list not confirmed yet, review together at the end */}
+          <dl className="skills">
+            <div>
+              <dt>languages</dt>
+              <dd>Python, TypeScript, JavaScript, Java, C++, SQL</dd>
+            </div>
+            <div>
+              <dt>frameworks</dt>
+              <dd>React, React Native, FastAPI, Node.js, Expo</dd>
+            </div>
+            <div>
+              <dt>data and ai</dt>
+              <dd>PostgreSQL, Firebase, Redis, Celery, Gemini, Claude API</dd>
+            </div>
+            <div>
+              <dt>tools</dt>
+              <dd>Git, GitHub, Figma, Vite, Vercel</dd>
+            </div>
+          </dl>
+        </section>
       </main>
     </>
   )
