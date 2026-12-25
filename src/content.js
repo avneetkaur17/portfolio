@@ -88,7 +88,7 @@ export const hackathons = {
       name: 'CBRExNAAN',
       description:
         "A Figma prototype of a reward system that turns coffee chats and lunch talks into points employees can redeem, designed around CBRE's values. My first designathon.",
-      event: 'uxperience 2025 · designathon',
+      event: 'designathon 2025',
     },
   ],
 }
