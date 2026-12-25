@@ -56,7 +56,7 @@ export const projects = [
     title: 'Nails by Avni',
     lede: 'Tiny canvases, big personality. A portfolio site for my own nail art, designed to feel like an app on your phone.',
     facts: [
-      { term: 'gallery', detail: '13 nail sets in a full-screen photo viewer with swipe and arrow-key browsing' },
+      { term: 'gallery', detail: 'my nail sets in a full-screen photo viewer with swipe and arrow-key browsing' },
       { term: 'how', detail: 'plain html, css and javascript, no frameworks' },
       { term: 'status', detail: 'live on vercel' },
     ],
