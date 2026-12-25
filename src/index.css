@@ -366,3 +366,65 @@ a {
   margin: 0.6rem 0 0;
   color: var(--muted);
 }
+
+/* Nav links jump smoothly to their section (unless reduced motion is on) */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Contact */
+.contact {
+  border-top: 1px solid var(--line);
+  padding: 6rem 0;
+}
+
+.contact-email {
+  display: inline-block;
+  margin-top: 2rem;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--sage);
+  overflow-wrap: anywhere;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.contact-links a {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+.contact-links a:hover,
+.contact-email:hover {
+  color: var(--sage);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.footer p {
+  margin: 0;
+}

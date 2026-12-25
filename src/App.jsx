@@ -6,9 +6,12 @@ function App() {
       <header className="header wrap">
         <a className="mark" href="#home">AK</a>
         <nav>
-          <a href="#work">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#about">About</a>
+          <a href="#work">projects</a>
+          <a href="#experience">experience</a>
+          <a href="#about">about</a>
+          <a href="#contact">contact</a>
+          {/* PLACEHOLDER: put your resume at public/resume.pdf */}
+          <a href="/resume.pdf" target="_blank" rel="noreferrer">resume</a>
         </nav>
       </header>
 
@@ -196,7 +199,25 @@ function App() {
             </div>
           </dl>
         </section>
+
+        <section className="contact" id="contact">
+          <span className="label">06 / contact</span>
+          <h2 className="section-title">let's connect.</h2>
+          <a className="contact-email" href="mailto:Kauravneet2082@gmail.com">
+            Kauravneet2082@gmail.com
+          </a>
+          <ul className="contact-links">
+            <li><a href="mailto:Kauravneet2082@gmail.com">email ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/avneet-kaur-434291241" target="_blank" rel="noreferrer">linkedin ↗</a></li>
+            <li><a href="https://github.com/avneetkaur17" target="_blank" rel="noreferrer">github ↗</a></li>
+            <li><a href="https://devpost.com/kauravneet2082" target="_blank" rel="noreferrer">devpost ↗</a></li>
+          </ul>
+        </section>
       </main>
+
+      <footer className="footer wrap">
+        <p>© 2026 avneet kaur</p>
+      </footer>
     </>
   )
 }
