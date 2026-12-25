@@ -87,6 +87,8 @@ export const github = {
   limit: 6,
   // Repos whose name contains any of these words are never shown
   hide: ['kanban', 'portfolio'],
+  // Repos hidden by their exact name (capital letters don't matter)
+  hideRepos: ['DiagAI', 'odin-recipes', 'rock-paper-scissors'],
   profile: { label: 'see all on github ↗', href: 'https://github.com/avneetkaur17' },
 }
 

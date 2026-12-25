@@ -117,7 +117,7 @@ function useTheme() {
 }
 
 // Loads public repos from GitHub. Returns null while loading or if it fails
-function useGithubRepos({ username, limit, hide }) {
+function useGithubRepos({ username, limit, hide, hideRepos }) {
   const [repos, setRepos] = useState(null)
 
   useEffect(() => {
@@ -131,6 +131,7 @@ function useGithubRepos({ username, limit, hide }) {
         const shown = all
           .filter((repo) => !repo.fork)
           .filter((repo) => !hide.some((word) => repo.name.toLowerCase().includes(word)))
+          .filter((repo) => !hideRepos.some((name) => repo.name.toLowerCase() === name.toLowerCase()))
           .slice(0, limit)
         if (!cancelled) setRepos(shown)
       })
@@ -140,7 +141,7 @@ function useGithubRepos({ username, limit, hide }) {
     return () => {
       cancelled = true
     }
-  }, [username, limit, hide])
+  }, [username, limit, hide, hideRepos])
 
   return repos
 }
