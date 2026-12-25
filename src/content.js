@@ -52,7 +52,7 @@ export const projects = [
 ]
 
 export const hackathons = {
-  label: '03 / hackathons',
+  label: 'hackathons', // the number (03, 04...) is added automatically
   heading: 'more from hackathons.',
   devpost: { label: 'see all on devpost ↗', href: 'https://devpost.com/kauravneet2082' },
   items: [
@@ -77,8 +77,20 @@ export const hackathons = {
   ],
 }
 
+// Live list of public repos, loaded from GitHub when the page opens.
+// Forks are skipped. If GitHub can't be reached, this whole section is hidden.
+export const github = {
+  label: 'github',
+  heading: 'latest on github.',
+  username: 'avneetkaur17',
+  limit: 6,
+  // Repos whose name contains any of these words are never shown
+  hide: ['kanban', 'portfolio'],
+  profile: { label: 'see all on github ↗', href: 'https://github.com/avneetkaur17' },
+}
+
 export const experience = {
-  label: '04 / experience',
+  label: 'experience',
   heading: "where i've worked.",
   items: [
     {
@@ -111,7 +123,7 @@ export const experience = {
 }
 
 export const about = {
-  label: '05 / about',
+  label: 'about',
   text: "I enjoy turning ideas into useful, thoughtful software. I'm curious about how technology can make everyday experiences better, and I love learning by building.",
   // PLACEHOLDER: skills list not confirmed yet, review together at the end
   skills: [
@@ -123,7 +135,7 @@ export const about = {
 }
 
 export const contact = {
-  label: '06 / contact',
+  label: 'contact',
   heading: "let's connect.",
   email: 'Kauravneet2082@gmail.com',
   links: [

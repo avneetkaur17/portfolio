@@ -594,3 +594,75 @@ html {
   border-color: var(--sage);
   color: var(--sage);
 }
+
+/* Live GitHub repos (cards are links, so they get a hover state) */
+.github {
+  border-top: 1px solid var(--line);
+  padding: 6rem 0;
+}
+
+.repo-grid {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.repo {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.repo:hover {
+  border-color: var(--sage);
+  transform: translateY(-2px);
+}
+
+.repo-name {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.repo-desc {
+  margin: 0;
+  color: var(--muted);
+}
+
+.repo-meta {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .github {
+    padding: 4rem 0;
+  }
+
+  .repo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .repo-grid {
+    grid-template-columns: 1fr;
+  }
+}

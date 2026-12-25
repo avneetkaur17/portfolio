@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { nav, hero, projects, hackathons, experience, about, contact, footer } from './content'
+import { nav, hero, projects, hackathons, github, experience, about, contact, footer } from './content'
 
 // Links that leave the site open in a new tab
 const newTab = { target: '_blank', rel: 'noreferrer' }
@@ -66,9 +66,9 @@ function Project({ project, index }) {
 }
 
 // Fades each section in once, the first time it scrolls into view
-function useRevealOnScroll() {
+function useRevealOnScroll(changesWhen) {
   useEffect(() => {
-    const sections = document.querySelectorAll('.reveal')
+    const sections = document.querySelectorAll('.reveal:not(.is-visible)')
     if (!('IntersectionObserver' in window)) {
       sections.forEach((el) => el.classList.add('is-visible'))
       return
@@ -86,7 +86,7 @@ function useRevealOnScroll() {
     )
     sections.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [changesWhen])
 }
 
 // Light/dark theme. index.html already picked the starting theme (saved choice or system setting)
@@ -116,8 +116,43 @@ function useTheme() {
   return [theme, toggle]
 }
 
+// Loads public repos from GitHub. Returns null while loading or if it fails
+function useGithubRepos({ username, limit, hide }) {
+  const [repos, setRepos] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`GitHub answered ${res.status}`)
+        return res.json()
+      })
+      .then((all) => {
+        const shown = all
+          .filter((repo) => !repo.fork)
+          .filter((repo) => !hide.some((word) => repo.name.toLowerCase().includes(word)))
+          .slice(0, limit)
+        if (!cancelled) setRepos(shown)
+      })
+      .catch(() => {
+        if (!cancelled) setRepos([]) // failed: the section stays hidden
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [username, limit, hide])
+
+  return repos
+}
+
 function App() {
-  useRevealOnScroll()
+  const repos = useGithubRepos(github)
+  const showRepos = repos !== null && repos.length > 0
+  useRevealOnScroll(showRepos)
+
+  // Section numbers after the two projects: 03, 04, ... (skips GitHub when it's hidden)
+  const sectionOrder = ['hackathons', showRepos && 'github', 'experience', 'about', 'contact'].filter(Boolean)
+  const number = (name) => String(sectionOrder.indexOf(name) + 3).padStart(2, '0')
   const [theme, toggleTheme] = useTheme()
 
   return (
@@ -160,7 +195,7 @@ function App() {
         ))}
 
         <section className="hackathons reveal" id="hackathons">
-          <span className="label">{hackathons.label}</span>
+          <span className="label">{number('hackathons')} / {hackathons.label}</span>
           <h2 className="section-title">{hackathons.heading}</h2>
           <a className="visit" href={hackathons.devpost.href} {...newTab}>
             {hackathons.devpost.label}
@@ -179,8 +214,33 @@ function App() {
           </ol>
         </section>
 
+        {showRepos && (
+          <section className="github reveal" id="github">
+            <span className="label">{number('github')} / {github.label}</span>
+            <h2 className="section-title">{github.heading}</h2>
+            <a className="visit" href={github.profile.href} {...newTab}>
+              {github.profile.label}
+            </a>
+
+            <ul className="repo-grid">
+              {repos.map((repo) => (
+                <li key={repo.id}>
+                  <a className="repo" href={repo.html_url} {...newTab}>
+                    <h3 className="repo-name">{repo.name}</h3>
+                    {repo.description && <p className="repo-desc">{repo.description}</p>}
+                    <span className="repo-meta">
+                      {repo.language && <span>{repo.language.toLowerCase()}</span>}
+                      <span>view code ↗</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="experience reveal" id="experience">
-          <span className="label">{experience.label}</span>
+          <span className="label">{number('experience')} / {experience.label}</span>
           <h2 className="section-title">{experience.heading}</h2>
 
           <ol className="exp-list">
@@ -207,7 +267,7 @@ function App() {
         </section>
 
         <section className="about reveal" id="about">
-          <span className="label">{about.label}</span>
+          <span className="label">{number('about')} / {about.label}</span>
           <p className="about-text">{about.text}</p>
 
           <dl className="skills">
@@ -221,7 +281,7 @@ function App() {
         </section>
 
         <section className="contact reveal" id="contact">
-          <span className="label">{contact.label}</span>
+          <span className="label">{number('contact')} / {contact.label}</span>
           <h2 className="section-title">{contact.heading}</h2>
           <a className="contact-email" href={`mailto:${contact.email}`}>
             {contact.email}
