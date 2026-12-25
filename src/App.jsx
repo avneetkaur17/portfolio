@@ -165,15 +165,15 @@ function App() {
               {item.label}
             </a>
           ))}
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          >
-            {theme === 'dark' ? 'light' : 'dark'}
-          </button>
         </nav>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          {theme === 'dark' ? 'light' : 'dark'}
+        </button>
       </header>
 
       <main className="wrap" id="home">

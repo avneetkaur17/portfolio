@@ -63,6 +63,17 @@ a {
   padding-top: 1.2rem;
   padding-bottom: 1.2rem;
   border-bottom: 1px solid var(--line);
+  /* Stays at the top of the screen while scrolling */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  gap: 2rem;
+}
+
+/* Nav and theme button sit together on the right */
+.header nav {
+  margin-left: auto;
 }
 
 .mark {
@@ -374,8 +385,9 @@ a {
 
 .skills dt {
   font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--sage);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .skills dd {
@@ -386,6 +398,8 @@ a {
 /* Nav links jump smoothly to their section (unless reduced motion is on) */
 html {
   scroll-behavior: smooth;
+  /* Nav links stop below the sticky header instead of hiding under it */
+  scroll-padding-top: 6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -523,9 +537,33 @@ html {
 
 /* ---------- Small phones (under ~520px) ---------- */
 @media (max-width: 520px) {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  /* Phone header: AK and theme button on top, nav links on one line below */
+  .header {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .mark {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
+
+  .theme-toggle {
+    order: 2;
+    font-size: 0.78rem;
+  }
+
   .header nav {
+    order: 3;
     width: 100%;
-    justify-content: flex-start;
+    margin-left: 0;
+    justify-content: space-between;
+    gap: 0.4rem 0.8rem;
   }
 
   .facts div {
@@ -581,7 +619,8 @@ html {
 
 /* Light / dark toggle in the header */
 .theme-toggle {
-  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.85rem;
   color: inherit;
   background: none;
   border: 1px solid var(--line);

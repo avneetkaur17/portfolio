@@ -94,10 +94,10 @@ export const experience = {
   heading: "where i've worked.",
   items: [
     {
-      date: 'summer 2027',
+      date: 'incoming summer 2027',
       org: 'Fidelity Investments',
-      role: 'Software Engineer Intern · Leap program',
-      description: 'Westlake, Texas campus, ten weeks on site, June 7 to August 13, 2027.',
+      role: 'Software Engineer Intern',
+      description: '',
       bullets: [],
     },
     {
