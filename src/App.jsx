@@ -94,6 +94,39 @@ function App() {
             </div>
           </div>
         </section>
+
+        <section className="hackathons" id="hackathons">
+          <span className="label">03 / hackathons</span>
+          <h2 className="section-title">more from hackathons.</h2>
+          <a className="visit" href="https://devpost.com/kauravneet2082" target="_blank" rel="noreferrer">
+            see all on devpost ↗
+          </a>
+
+          {/* Rows are not clickable on purpose: no links, no hover effects */}
+          <ol className="hack-list">
+            <li className="hack-row">
+              <span className="hack-index">01</span>
+              <h3 className="hack-name">Tankful</h3>
+              {/* PLACEHOLDER: real description to come */}
+              <p className="hack-desc">Built for EOG's "Beat the Shutdown" challenge at HackUTD 2026. Real description to come.</p>
+              <span className="hack-event">hackutd 2026 · eog challenge</span>
+            </li>
+            <li className="hack-row">
+              <span className="hack-index">02</span>
+              <h3 className="hack-name">EchoVault</h3>
+              {/* PLACEHOLDER: real description to come */}
+              <p className="hack-desc">Short description of what I built goes here.</p>
+              <span className="hack-event">wehack 2026</span>
+            </li>
+            <li className="hack-row">
+              <span className="hack-index">03</span>
+              <h3 className="hack-name">CBRExNAAN</h3>
+              {/* PLACEHOLDER: real description to come */}
+              <p className="hack-desc">Description to come.</p>
+              <span className="hack-event">uxperience 2025</span>
+            </li>
+          </ol>
+        </section>
       </main>
     </>
   )

@@ -218,3 +218,54 @@ a {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* Hackathons section (rows are not clickable, so no hover styles) */
+.hackathons {
+  border-top: 1px solid var(--line);
+  padding: 6rem 0;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  margin: 1rem 0 0;
+}
+
+.hack-list {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hack-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(10rem, 1fr) 2fr auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.hack-index,
+.hack-event {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.hack-name {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.hack-desc {
+  margin: 0;
+  color: var(--muted);
+}
