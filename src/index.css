@@ -269,3 +269,62 @@ a {
   margin: 0;
   color: var(--muted);
 }
+
+/* Experience section */
+.experience {
+  border-top: 1px solid var(--line);
+  padding: 6rem 0;
+}
+
+.exp-list {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(14rem, 1fr) 1.6fr;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.exp-date {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.exp-org {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.exp-role {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--sage);
+  margin: 0.4rem 0 0;
+  text-transform: lowercase;
+}
+
+.exp-desc,
+.exp-desc p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.exp-bullets {
+  margin: 0.8rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.exp-bullets li + li {
+  margin-top: 0.3rem;
+}

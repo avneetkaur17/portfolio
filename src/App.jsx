@@ -127,6 +127,48 @@ function App() {
             </li>
           </ol>
         </section>
+
+        <section className="experience" id="experience">
+          <span className="label">04 / experience</span>
+          <h2 className="section-title">where i've worked.</h2>
+
+          <ol className="exp-list">
+            <li className="exp-row">
+              <span className="exp-date">summer 2027</span>
+              <div>
+                <h3 className="exp-org">Fidelity Investments</h3>
+                <p className="exp-role">Software Engineer Intern · Leap program</p>
+              </div>
+              <p className="exp-desc">
+                Westlake, Texas campus, ten weeks on site, June 7 to August 13, 2027.
+              </p>
+            </li>
+            <li className="exp-row">
+              <span className="exp-date">jul – oct 2026</span>
+              <div>
+                <h3 className="exp-org">Axentra OS</h3>
+                <p className="exp-role">AI Engineer Intern · Backend</p>
+              </div>
+              <div className="exp-desc">
+                <p>Worked on the AI assistant for Axentra's Shopify referral program, backend focus.</p>
+                <ul className="exp-bullets">
+                  <li>Built a Gemini API chatbot using function calling, grounded in live referral data</li>
+                  <li>Wrote the FastAPI lookups it calls, with async SQLAlchemy on PostgreSQL</li>
+                  <li>Built the React 19 and TypeScript chat widget</li>
+                  <li>Tested 50+ query types</li>
+                </ul>
+              </div>
+            </li>
+            <li className="exp-row">
+              <span className="exp-date">dec 2027 (expected)</span>
+              <div>
+                <h3 className="exp-org">UT Dallas</h3>
+                <p className="exp-role">B.S. Computer Science</p>
+              </div>
+              <p className="exp-desc"></p>
+            </li>
+          </ol>
+        </section>
       </main>
     </>
   )
