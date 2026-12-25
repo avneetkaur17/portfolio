@@ -59,6 +59,41 @@ function App() {
             </a>
           </div>
         </section>
+
+        <section className="project project-flip wrap">
+          <div className="project-grid">
+            <div className="project-text">
+              <span className="label">02 / 02 · full-stack · ai</span>
+              <h2>AI Study Notes</h2>
+              <p className="lede">
+                Making it easier to learn from what you already have. Drop in a lecture, get study material back.
+              </p>
+
+              <dl className="facts">
+                <div><dt>input</dt><dd>youtube lectures and audio files</dd></div>
+                <div><dt>output</dt><dd>summaries, flashcards and quizzes</dd></div>
+                <div><dt>how</dt><dd>async background jobs, REST api, JWT auth</dd></div>
+              </dl>
+
+              <ul className="tags">
+                <li>react</li>
+                <li>python</li>
+                <li>fastapi</li>
+                <li>postgresql</li>
+                <li>celery</li>
+                <li>redis</li>
+                <li>claude api</li>
+              </ul>
+              {/* No live link yet: add a "visit website ↗" link here once there is one */}
+            </div>
+
+            {/* Not clickable until the project has a live link */}
+            {/* PLACEHOLDER: replace with src/assets/study-notes.webp */}
+            <div className="shot shot-placeholder" role="img" aria-label="AI Study Notes screenshot coming soon">
+              <span>screenshot coming soon</span>
+            </div>
+          </div>
+        </section>
       </main>
     </>
   )

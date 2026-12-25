@@ -198,3 +198,23 @@ a {
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+/* Second project panel: picture on the left, text on the right */
+.project-flip .project-grid {
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.project-flip .shot {
+  order: -1;
+}
+
+/* Stand-in until the real AI Study Notes screenshot arrives */
+.shot-placeholder {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background: #ebe5d9;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
